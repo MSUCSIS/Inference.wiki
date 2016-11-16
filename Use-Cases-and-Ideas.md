@@ -2,6 +2,10 @@ What should the library do? What do we want to do with it?
 
 ## Core Library
 
+### Optimize testing
+
+### Composable parsers
+
 ## Web Stuff
 
 ### Web Application
@@ -27,5 +31,6 @@ We might want to generate thrift specifications
 ### Stream Processing Monitoring
 Users could continually monitor the documents and data types and be notified if the input types start changing which could indicate an error in the creation of documents or that they have misunderstood the real document structure and should, potentially, review their pipeline
 
-
+## Beyond Inference
+We may want to consider how we can use this library as a piece in a bigger plan related to data integration problems and plan accordingly
 
