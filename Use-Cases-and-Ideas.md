@@ -34,3 +34,6 @@ Users could continually monitor the documents and data types and be notified if 
 ## Beyond Inference
 We may want to consider how we can use this library as a piece in a bigger plan related to data integration problems and plan accordingly
 
+## Other
+
+Would it be good to implement some random data generators for each type as well?
