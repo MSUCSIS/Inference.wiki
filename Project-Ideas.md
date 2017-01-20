@@ -61,7 +61,9 @@ primitives.
 
 It might be interesting to have a stateful test that attempts to infer an underlying regular
 expression for the data in a field. We would not necessarily want to use this as a normal test,
-since it would-by definition-always be true
+since it would-by definition-always be true, but perhaps it would be a good idea to run all fields
+through such a test (maybe we shouldn't call it a test) so that the user can see the inferred 
+regular expression and perhaps gain some insight into what the type is. 
 
 ## CSC-410
 
