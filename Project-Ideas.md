@@ -11,7 +11,51 @@ we can determine when it is possible to ignore certain tests due to previous res
 The part that is more related to the course would be that we don't necessarily want a
 user to have to explicitly define this graph. What would be interesting for this
 course, I think, is that once the graph is defined, we must generate an execution
-order for the tests that respects all dependencies.
+order for the tests that respects all dependencies (basically, we 
+must remove redundant edges).
+
+### Parsers
+
+I think it would be valuable to be able to define type matches by creating parsers.
+We already have a regular expression tester, but a parser would be more powerful.
+You would be able to give a grammar definition and generate a test from it.
+
+#### Hard Mode
+
+An idea I have been playing around with is somehow defining tests in terms of other tests.
+Perhaps we could combine parsers to create new parsers and use the knowledge of how they
+were composed to define dependencies between tests automatically. I need to think about
+this idea a little more, though.
+
+The idea is that we can create an n-digit parser, then we can define a phone number as
+a 3-digit parser, followed by a -, followed by a 3-digit parser, etc. Once we do this, 
+can we create a test, or subgraph of tests combines all of the related parsers and results
+in whatever sub grammar was matched. I.e., if the parser sees three digits, it returns
+a match for the three digit parser. If it sees 4 digits, it fails, if it sees the full collection
+needed for a phone number, we get a phone number, etc.
+
+In other words, the grammars themselves define the dependencies between the tests.
+
+### Code Generation
+
+Once we have guesses for our data types, we would like to generate code. We could do
+Java, bytecode, other languages. 
+
+### Opposite Direction
+
+You could perhaps investigate a tool for generating test data, which might be reusable
+for other use cases, where we some derive randomly generated data from tests to create
+random documents. We could use the random documents to test the performance of the CSC-410
+projects, for instance.
+
+### Infer data structures
+
+Right now, we only work on individual fields. We don't attempt to infer that, e.g., if
+a document has sibling fields that are a string, string, 2 character string, 5 digit number, 
+it could be an address. I think this could be paired with the ability to read different types
+of document schemas (like xsd, dtd, java classes?)  and extract definitions (and, accordingly, tests)
+automatically. So, we know the primitives, and we automate the import of types that build on the
+primitives.
 
 ## CSC-410
 
@@ -69,3 +113,18 @@ the line between *using* distributed systems and *developing* distributed
 algorithms, etc. 
 
 ## CSC-530
+
+For this class, I think the low hanging fruit would be related to putting
+the library on display by building a website and providing a programmatic
+api which people can use to process their documents. 
+
+Another cool project which might go well with the CSC-410 work is to build
+a streaming data monitor which would allow the user to collect data and establish
+type estimates, then observe data in the future to a) make sure it matches the estimates
+and b) improves the estimates by continuing testing. 
+
+Errors would indicate either malformed
+documents or that the data has changed and a new model is needed (which we may be able to
+build from the new estimates we were collecting). It may also be interesting to
+look into having a continuously evolving model that we check against.
+
