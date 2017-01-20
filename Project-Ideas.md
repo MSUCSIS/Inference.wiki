@@ -57,6 +57,12 @@ of document schemas (like xsd, dtd, java classes?)  and extract definitions (and
 automatically. So, we know the primitives, and we automate the import of types that build on the
 primitives.
 
+### Infer Regular Expression
+
+It might be interesting to have a stateful test that attempts to infer an underlying regular
+expression for the data in a field. We would not necessarily want to use this as a normal test,
+since it would-by definition-always be true
+
 ## CSC-410
 
 Looking at the parallel aspect of this, I think there are a couple of options.
