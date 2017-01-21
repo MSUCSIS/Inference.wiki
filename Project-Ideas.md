@@ -14,6 +14,10 @@ course, I think, is that once the graph is defined, we must generate an executio
 order for the tests that respects all dependencies (basically, we 
 must remove redundant edges).
 
+#### Dynamic Test Plan
+
+
+
 ### Parsers
 
 I think it would be valuable to be able to define type matches by creating parsers.
