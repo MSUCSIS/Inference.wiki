@@ -27,7 +27,13 @@ so that it gets more efficient as it runs.
 
 ### Specificity of results
 
-
+Another issue is that, when generating results and using them to provide a best guess
+for the type, what we want to choose is the most specific type that has the highest
+match percentage. For instance, **String** will be returned for every input, but
+if **Long** also matches every input, then we would want to guess that the actual
+type of the field is **Long** because that is a more specific constraint than
+**String**. I suspect this is all related to the dependency graphs above, but perhaps
+not...either way, it probably would be good to incorporate this into the code somehow.
 
 
 ### Parsers
