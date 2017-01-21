@@ -16,6 +16,18 @@ must remove redundant edges).
 
 #### Dynamic Test Plan
 
+It also seems like if we flip the graph upside down, we could get another interesting
+execution plan: if a parent node passes a test, then all children must pass as well. So,
+should we test more general types in hopes of pruning when there is no match, or should we
+test more specific types in hopes that it confirms several other tests without executing them?
+
+This might lead to another project idea: use the past sample results to determine whether
+we are getting more specific or more general results and dynamically alter the execution plan
+so that it gets more efficient as it runs.
+
+### Specificity of results
+
+
 
 
 ### Parsers
