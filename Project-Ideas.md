@@ -144,9 +144,18 @@ algorithms, etc.
 
 ## CSC-530
 
+### Web App and REST Api
+
+#### Server
 For this class, I think the low hanging fruit would be related to putting
 the library on display by building a website and providing a programmatic
 api which people can use to process their documents. 
+
+#### Client
+Additionally, it would be nice to have some client code that the users can
+work with so that they don't have to mess with the raw HTTP requests/responses.
+We could perhaps mimic the interfaces in the library so that the client
+code acts as a kind of proxy.
 
 Another cool project which might go well with the CSC-410 work is to build
 a streaming data monitor which would allow the user to collect data and establish
